@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "GameTest1 (DesktopVK)",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/Platforms/DesktopVK/GameTest1.DesktopVK.csproj",
+            "preLaunchTask": "Build: DesktopVK"
+        }
+        ,
+        {
+            "name": "GameTest1 (WindowsDX12)",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/Platforms/WindowsDX12/GameTest1.WindowsDX12.csproj",
+            "preLaunchTask": "Build: WindowsDX12"
+        }
+    ]
+}
