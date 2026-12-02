@@ -32,9 +32,9 @@ namespace GameTest1
         /// <summary>
         ///  creates a new instance of the Ball class with the specified texture, hit sound, and speed.  
         /// </summary>
-        /// <param name="texture"></param>
-        /// <param name="hitSound"></param>
-        /// <param name="speed"></param>
+        /// <param name="texture">The texture of the ball.</param>
+        /// <param name="hitSound">The sound effect played when the ball hits something.</param>
+        /// <param name="speed">The speed of the ball.</param>
         public Ball(Texture2D texture, SoundEffect hitSound, float speed)
         {
             _texture = texture;

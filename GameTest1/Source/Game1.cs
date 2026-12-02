@@ -18,6 +18,8 @@ namespace GameTest1
 
         private Fireworks _fireworks;
 
+        private PauseMenu _pauseMenu;
+
 
         // Game content variables
         private Texture2D _batTexture;
@@ -78,9 +80,9 @@ namespace GameTest1
             // Load the score font and create the scoreboard.
             _scoreFont = Content.Load<SpriteFont>("Fonts/Score");
             _scoreBoard = new ScoreBoard(_scoreFont);
+            _pauseMenu = new PauseMenu(_scoreFont, Keys.P);
 
 
-            
 
 
 
@@ -96,18 +98,31 @@ namespace GameTest1
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || keyboard.IsKeyDown(Keys.Escape))
                 Exit();
 #endif
+           _pauseMenu.Update(gameTime, keyboard);
 
-            GameSettings.MuteGame(keyboard);
+            if (!_pauseMenu.IsPaused)
+            {
+                ResumeGame(gameTime, keyboard);
+            }
+        }
+        /// <summary>
+        /// Function to hold running game logic. Used to enable pausing
+        /// </summary>
+        /// <param name="gameTime"></param>
+        /// <param name="keyboard"></param>
+        private void ResumeGame(GameTime gameTime, KeyboardState keyboard)
+        {
+            GameSettings.MuteGame(gameTime, keyboard);
 
             float elapsed = (float)gameTime.ElapsedGameTime.TotalSeconds;
             Rectangle screen = GraphicsDevice.Viewport.Bounds;
 
-            
+
             _leftBat.Update(gameTime, keyboard, screen);
             _rightBat.Update(gameTime, keyboard, screen);
             GameRules.ColorBallAfterCollision(_ball, _leftBat, _rightBat);
             GameRules.DetectScoringAction(screen, gameTime, _ball, _scoreBoard, _leftBat, _rightBat);
-            
+
 
             if (_fireworks.CheckForScoreChange(_scoreBoard.LeftScore, _scoreBoard.RightScore))
                 _fireworks.InitializeParticles(new Vector2(screen.Center.X, screen.Center.Y));
@@ -124,10 +139,26 @@ namespace GameTest1
 
             // TODO: Add your drawing code here
             _spriteBatch.Begin();
-            
-            
+
+            if (_pauseMenu.IsPaused)
+            {
+                //ResumeDraw();
+                _pauseMenu.Draw(_spriteBatch, GraphicsDevice.Viewport.Bounds);
+            }
+            else
+            {
+                ResumeDraw();
+            }
+
+            _spriteBatch.End();
+
+            base.Draw(gameTime);
+        }
+
+        private void ResumeDraw()
+        {
             _net.Draw(_spriteBatch, GraphicsDevice.Viewport.Bounds);
-            
+
 
             _leftBat.Draw(_spriteBatch);
             _rightBat.Draw(_spriteBatch);
@@ -137,24 +168,20 @@ namespace GameTest1
                 _fireworks.Draw(_spriteBatch, _scoreFont, GraphicsDevice.Viewport.Bounds);
 
             GameSettings.DrawMuteStatus(_spriteBatch, _scoreFont);
-            _spriteBatch.End();
-
-            base.Draw(gameTime);
         }
 
 
 
 
 
-        
-
-        
 
 
-        
 
 
-        
+
+
+
+
     }
 
 

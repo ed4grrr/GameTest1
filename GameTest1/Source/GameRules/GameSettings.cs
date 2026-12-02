@@ -13,7 +13,8 @@ namespace GameTest1
         
         private static bool isMuted = false;
 
-        
+        private static double _muteToggleDelay = 0.5; // Delay in seconds
+        private static double _timeSinceLastMuteToggle = 0; // Time since the last toggle
 
         internal static bool IsMuted { get => isMuted; set => isMuted = value; }
 
@@ -22,9 +23,9 @@ namespace GameTest1
         /// Toggles the game audio volume when the M key is down.
         /// </summary>
         /// <param name="keyboard">The keyboard state used to check whether the M key is down.</param>
-        internal static void MuteGame(KeyboardState keyboard)
+        internal static void MuteGame(GameTime gameTime, KeyboardState keyboard)
         {
-            if (keyboard.IsKeyDown(Keys.M))
+            if (KeyPressManager.readKeyWithDelay(gameTime, keyboard, Keys.M, ref _timeSinceLastMuteToggle, _muteToggleDelay))
             {
                 isMuted = !isMuted;
                 if (isMuted)
