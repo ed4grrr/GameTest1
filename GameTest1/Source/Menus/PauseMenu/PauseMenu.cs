@@ -3,6 +3,10 @@ using Microsoft.Xna.Framework;
 using System;
 using Microsoft.Xna.Framework.Input;
 
+
+/// <summary>
+/// used to operate
+/// </summary>
 internal class PauseMenu
 {
 	private bool _isPaused;
@@ -36,6 +40,8 @@ internal class PauseMenu
             spriteBatch.DrawString(_font, pauseText, position, Color.White);
         }
     }
+
+
 
     internal void Update(GameTime gameTime, KeyboardState keyboard)
     {
